@@ -19,6 +19,9 @@
  */
 
 
+use dokuwiki\Menu;
+use dokuwiki\Menu\Item;
+
 //check if we are running within the DokuWiki environment
 if (!defined("DOKU_INC")){
     die();
@@ -215,61 +218,36 @@ tpl_content(false);
         ?>
 
         <div id="tmpl_footer">
-            <div id="tmpl_footer_actlinksleft">
-                <?php
-                echo "[&#160;";
-                tpl_actionlink("top");
-                if (actionOK("index")){ //check if action is disabled
-                    echo "&#160;|&#160;";
-                    tpl_actionlink("index");
+            <?php
+            $showTools = $loginname !== '' || !tpl_getConf('prsnl10_hideadminlinksfromanon');
+            // Keep the template's compact action set while letting plugins extend each menu.
+            $hidden = [
+                Item\Backlink::class => true,
+                Item\Recent::class => true,
+                Item\Register::class => true,
+                Item\Revert::class => true,
+                Item\Edit::class => empty($INFO['writable']),
+                Item\Revisions::class => empty($INFO['exists']),
+                Item\Subscribe::class => $ACT !== 'show',
+                Item\Media::class => empty($INFO['writable']) && empty($INFO['ismanager']) && empty($INFO['isadmin']),
+            ];
+            $navigation = [];
+            $tools = [];
+            foreach ([new Menu\PageMenu(), new Menu\SiteMenu(), new Menu\UserMenu()] as $menu) {
+                foreach ($menu->getItems() as $item) {
+                    if ($item instanceof Item\Top || $item instanceof Item\Index) {
+                        $navigation[] = $item->asHtmlLink('action ', false);
+                    } elseif ($showTools && empty($hidden[get_class($item)])) {
+                        $tools[] = $item->asHtmlLink('action ', false);
+                    }
                 }
-                echo "&#160;]";
-                ?>
+            }
+            ?>
+            <div id="tmpl_footer_actlinksleft">
+                <?php if ($navigation) echo '[&#160;' . implode('&#160;|&#160;', $navigation) . '&#160;]'; ?>
             </div>
             <div id="tmpl_footer_actlinksright">
-                <?php
-                if (!empty($loginname) ||
-                    !tpl_getConf("prsnl10_hideadminlinksfromanon")){
-                    echo "[&#160;";
-                    tpl_actionlink("login"); //"login" handles both login/logout
-                    if (!empty($INFO["writable"])){ //$INFO comes from DokuWiki core
-                        echo "&#160;|&#160;";
-                        tpl_actionlink("edit"); //"edit" handles edit/create/show
-                    }
-                    if (!empty($INFO["exists"]) &&
-                        actionOK("revisions")){ //check if action is disabled
-                        echo "&#160;|&#160;";
-                        tpl_actionlink("revisions");
-                    }
-                    if (!empty($loginname) &&
-                        $ACT === "show" &&
-                        actionOK("subscribe")){ //check if action is disabled
-                        echo "&#160;|&#160;";
-                        tpl_actionlink("subscribe");
-                    }
-                    if ((!empty($INFO["writable"]) || //$INFO comes from DokuWiki core
-                         !empty($INFO["isadmin"]) || //purpose of this template are "non-wiki" websites, therefore show this link only to users with write permission and admins
-                         !empty($INFO["ismanager"])) &&
-                        actionOK("media") && //check if action is disabled
-                        function_exists("media_managerURL")) { //new media manager is available on DokuWiki releases newer than 2011-05-25a "Rincewind" / since 2011-11-10 "Angua" RC1
-                        echo "&#160;|&#160;";
-                        tpl_actionlink("media");
-                    }
-                    if (!empty($INFO["isadmin"]) ||  //$INFO comes from DokuWiki core
-                        !empty($INFO["ismanager"])){
-                        echo "&#160;|&#160;";
-                        tpl_actionlink("admin");
-                    }
-                    if (!empty($loginname) &&
-                        actionOK("profile")){ //check if action is disabled
-                        echo "&#160;|&#160;";
-                        tpl_actionlink("profile");
-                    }
-                    echo "&#160;]";
-                }else{
-                    echo "&#160;";
-                }
-                ?>
+                <?php if ($tools) echo '[&#160;' . implode('&#160;|&#160;', $tools) . '&#160;]'; ?>
             </div>
             <div class="clearer"></div>
             <div id="tmpl_footer_metainfo">
