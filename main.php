@@ -152,20 +152,16 @@ if (tpl_getConf("prsnl10_loaduserjs") && file_exists(tpl_incdir()."user/user.js"
             //show header navigation?
             if (tpl_getConf("prsnl10_headernav")){
                 echo "<div id=\"tmpl_header_nav\">\n                ";
-                //we have to show a custom navigation
-                if (empty($conf["useacl"]) ||
-                    auth_quickaclcheck(cleanID(tpl_getConf("prsnl10_headernav_location")))){ //current user got access?
-                    //get the rendered content of the defined wiki article to use as custom navigation
-                    $interim = tpl_include_page(tpl_getConf("prsnl10_headernav_location"), false);
-                    if ($interim === "" ||
-                        $interim === false){
-                        //show creation/edit link if the defined page got no content
+                $configuredHeader = cleanID(tpl_getConf('prsnl10_headernav_location'));
+                $headerPage = page_findnearest($configuredHeader) ?: $configuredHeader;
+                if ($headerPage !== '' && auth_quickaclcheck($headerPage) >= AUTH_READ) {
+                    $navigation = tpl_include_page($headerPage, false);
+                    if ($navigation === '' || $navigation === false) {
                         echo "[&#160;";
-                        tpl_pagelink(tpl_getConf("prsnl10_headernav_location"), hsc($lang["prsnl10_fillplaceholder"]." (".tpl_getConf("prsnl10_headernav_location").")"));
+                        tpl_pagelink($headerPage, hsc($lang['prsnl10_fillplaceholder'] . " ($headerPage)"));
                         echo "&#160;]<br />";
-                    }else{
-                       //show the rendered page content
-                       echo $interim;
+                    } else {
+                        echo $navigation;
                     }
                 }
                 echo "\n            </div>\n";
