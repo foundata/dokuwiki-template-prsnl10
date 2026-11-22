@@ -103,8 +103,8 @@ if (file_exists(DOKU_TPLINC."user/apple-touch-icon.png")){
 }
 
 //load userdefined js?
-if (tpl_getConf("prsnl10_loaduserjs") && file_exists(DOKU_TPLINC."user/user.js")){
-    echo "<script type=\"text/javascript\" charset=\"utf-8\" src=\"".DOKU_TPL."user/user.js\"></script>\n";
+if (tpl_getConf("prsnl10_loaduserjs") && file_exists(tpl_incdir()."user/user.js")){
+    echo "<script type=\"text/javascript\" charset=\"utf-8\" defer=\"defer\" src=\"".tpl_basedir()."user/user.js\"></script>\n";
 }
 ?>
 <!--[if lte IE 8]><link rel="stylesheet" media="all" type="text/css" href="<?php echo DOKU_TPL; ?>css/prsnl10_screen_iehacks.css" /><![endif]-->
