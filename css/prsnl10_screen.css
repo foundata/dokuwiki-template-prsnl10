@@ -493,30 +493,28 @@ div#pagewrap {
 }
 
 #tmpl_header {
+    /* A wrapped site title or navigation list needs room above the rule. */
+    display: grid;
+    grid-template-columns: 60% 39%;
+    justify-content: space-between;
+    align-items: end;
+    overflow-wrap: anywhere;
     width: 100%;
-    height: 80px;
+    min-height: 80px;
     padding: 0;
     margin: 0 0 2.5em 0;
     border-bottom: 1px solid #606060;
 }
-#tmpl_header #tmpl_header_left {
-    position: relative;
-    float: left;
-    width: 60%;
-    height: 100%;
-}
 #tmpl_header #tmpl_header_right {
-    position: relative;
-    float: right;
-    width: 39%; /* let 1% space for browser rounding errors */
-    height: 100%;
     line-height: 22px; /* px instead of em to get a cross-browser reliable baseline with the txt logo */
 }
 #tmpl_header #tmpl_header_logo {
-    position: absolute;
-    bottom: 0;
     padding: 0;
     margin: 0;
+}
+#tmpl_header_logo_img {
+    max-width: 100%;
+    height: auto;
 }
 #tmpl_header p {
     margin-bottom: 0;
@@ -547,7 +545,6 @@ div#pagewrap {
     text-transform: uppercase;
     margin: 0;
     padding: 0;
-    outline: 0;
 }
 /* header: image base logo (-> prsnl10/user/logo.[png|gif|jpeg]) */
 #tmpl_header #tmpl_header_logo #tmpl_header_logo_img,
@@ -560,17 +557,14 @@ div#pagewrap {
     border: 0 none;
     margin: 0;
     padding: 0;
-    outline: 0 none;
 }
 /* header: optional navigation */
 #tmpl_header #tmpl_header_nav {
-    position: absolute;
-    bottom: 0;
     font-family: 'Droid Sans','Liberation Sans',Arial,Helvetica,sans-serif;
     font-size: 112.5%; /* 18px (base: 16px) */
     margin-bottom: 8px;
     width: 100%;
-    text-align: right;
+    text-align: end;
 }
 #tmpl_header #tmpl_header_nav a,
 #tmpl_header #tmpl_header_nav a:visited {
@@ -578,14 +572,16 @@ div#pagewrap {
     text-transform: uppercase;
     text-decoration: none;
     border: 0 none;
-    outline: 0 none;
 }
 #tmpl_header #tmpl_header_nav a:hover {
     color: __text__;
     text-transform: uppercase;
     text-decoration: underline;
     border: 0 none;
-    outline: 0 none;
+}
+#tmpl_header a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
 }
 
 #tmpl_footer {
