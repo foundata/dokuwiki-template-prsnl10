@@ -64,6 +64,10 @@ if (file_exists(DOKU_TPLINC."user/apple-touch-icon.png")){
     echo "<link rel=\"apple-touch-icon\" href=\"".(function_exists("tpl_getFavicon") ? tpl_getFavicon(false, "apple-touch-icon.png") : DOKU_TPL."images/apple-touch-icon.png")."\" />\n";
 }
 
+if ($lang['direction'] === 'rtl' && is_file(tpl_incdir() . 'user/rtl.css')) {
+    echo '<link rel="stylesheet" media="screen" href="' . hsc(tpl_basedir() . 'user/rtl.css') . '" />';
+}
+
 //load userdefined js?
 if (tpl_getConf("prsnl10_loaduserjs") && file_exists(tpl_incdir()."user/user.js")){
     echo "<script type=\"text/javascript\" charset=\"utf-8\" defer=\"defer\" src=\"".tpl_basedir()."user/user.js\"></script>\n";
