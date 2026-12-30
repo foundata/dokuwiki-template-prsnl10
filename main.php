@@ -228,8 +228,9 @@ tpl_content(false);
             ];
             $navigation = [];
             $tools = [];
-            foreach ([new Menu\PageMenu(), new Menu\SiteMenu(), new Menu\UserMenu()] as $menu) {
-                foreach ($menu->getItems() as $item) {
+            $pageItems = require DOKU_TPLINC . 'inc_pagemenu.php';
+            foreach ([$pageItems, (new Menu\SiteMenu())->getItems(), (new Menu\UserMenu())->getItems()] as $items) {
+                foreach ($items as $item) {
                     if ($item instanceof Item\Top || $item instanceof Item\Index) {
                         $navigation[] = $item->asHtmlLink('action ', false);
                     } elseif ($showTools && empty($hidden[get_class($item)])) {
