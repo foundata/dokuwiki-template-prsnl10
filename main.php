@@ -234,7 +234,14 @@ tpl_content(false);
                     if ($item instanceof Item\Top || $item instanceof Item\Index) {
                         $navigation[] = $item->asHtmlLink('action ', false);
                     } elseif ($showTools && empty($hidden[get_class($item)])) {
-                        $tools[] = $item->asHtmlLink('action ', false);
+                        // Omit the separator too when Bookcreator hides its action.
+                        if ($item->getType() === 'plugin_bookcreator__addtobook'
+                            && ($JSINFO['bookcreator']['areToolsVisible'] ?? true) === false) {
+                            continue;
+                        }
+                        // Keep the type on the wrapper so plugins can update the link text.
+                        $tools[] = '<span class="action ' . hsc($item->getType()) . '">'
+                            . $item->asHtmlLink(false, false) . '</span>';
                     }
                 }
             }
