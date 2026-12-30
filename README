@@ -46,9 +46,16 @@
             The are delivered with the ".dist" extensions. Just remove the
             ".dist" extension to use them.
 
+    - Header navigation
+      DokuWiki looks for the configured page in the current namespace and
+      then in each parent namespace up to the wiki root. It uses the first
+      page the visitor can read. For example, on "demo:start" the default
+      setting checks "demo:wiki:navigation_header" before
+      "wiki:navigation_header".
+
     - Own logo
       If you want to replace the default logo showed in the upper left, simply
-      create a "logo.[png|gif|jpg]" in "monobook/user". The template recognizes
+      create a "logo.[png|gif|jpg]" in "prsnl10/user". The template recognizes
       the file automatically and will use it instead of the default text.
       Note: Do not forget to empty your browser's cache if you cannot see any
             effect.

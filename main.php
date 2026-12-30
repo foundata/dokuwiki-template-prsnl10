@@ -61,6 +61,20 @@ foreach (array_unique(['en', $conf['lang']]) as $templateLocale) {
 unset($templateLocale, $templateLangDir, $templateLangFile);
 
 
+// Keep the permission check, inclusion and placeholder on the same page.
+$includePage = static function ($page, $paragraph = false) use ($lang) {
+    if ($page === '' || auth_quickaclcheck($page) < AUTH_READ) return;
+
+    $html = tpl_include_page($page, false);
+    if ($html === '' || $html === false) {
+        echo $paragraph ? '<p>[&#160;' : '[&#160;';
+        tpl_pagelink(':' . $page, $lang['prsnl10_fillplaceholder'] . " ($page)");
+        echo $paragraph ? '&#160;]</p>' : '&#160;]<br />';
+    } else {
+        echo $html;
+    }
+};
+
 //detect revision
 $rev = (int)$INFO["rev"]; //$INFO comes from the DokuWiki core
 if ($rev < 1){
@@ -163,16 +177,7 @@ if (tpl_getConf("prsnl10_loaduserjs") && file_exists(tpl_incdir()."user/user.js"
                 echo "<div id=\"tmpl_header_nav\">\n                ";
                 $configuredHeader = cleanID(tpl_getConf('prsnl10_headernav_location'));
                 $headerPage = page_findnearest($configuredHeader) ?: $configuredHeader;
-                if ($headerPage !== '' && auth_quickaclcheck($headerPage) >= AUTH_READ) {
-                    $navigation = tpl_include_page($headerPage, false);
-                    if ($navigation === '' || $navigation === false) {
-                        echo "[&#160;";
-                        tpl_pagelink($headerPage, hsc($lang['prsnl10_fillplaceholder'] . " ($headerPage)"));
-                        echo "&#160;]<br />";
-                    } else {
-                        echo $navigation;
-                    }
-                }
+                $includePage($headerPage);
                 echo "\n            </div>\n";
             }
             ?>
@@ -277,21 +282,7 @@ tpl_content(false);
                 }
                 //additional footer content?
                 if (tpl_getConf("prsnl10_footer")){
-                    if (empty($conf["useacl"]) ||
-                        auth_quickaclcheck(cleanID(tpl_getConf("prsnl10_footer_location")))){ //current user got access?
-                        //get the rendered content of the defined wiki article to use as custom content
-                        $interim = tpl_include_page(tpl_getConf("prsnl10_footer_location"), false);
-                        if ($interim === "" ||
-                            $interim === false){
-                            //show creation/edit link if the defined page got no content
-                            echo "<p>[&#160;";
-                            tpl_pagelink(tpl_getConf("prsnl10_footer_location"), hsc($lang["prsnl10_fillplaceholder"]." (".tpl_getConf("prsnl10_footer_location").")"));
-                            echo "&#160;]</p>";
-                        }else{
-                            //show the rendered page content
-                            echo $interim;
-                        }
-                    }
+                    $includePage(cleanID(tpl_getConf('prsnl10_footer_location')), true);
                 }
                 ?>
 
@@ -302,21 +293,7 @@ tpl_content(false);
                 if (tpl_getConf("prsnl10_copyright_default")){
                     tpl_license(false);
                 }else{
-                    if (empty($conf["useacl"]) ||
-                        auth_quickaclcheck(cleanID(tpl_getConf("prsnl10_copyright_location")))){ //current user got access?
-                        //get the rendered content of the defined wiki article to use as custom notice
-                        $interim = tpl_include_page(tpl_getConf("prsnl10_copyright_location"), false);
-                        if ($interim === "" ||
-                            $interim === false){
-                            //show creation/edit link if the defined page got no content
-                            echo "[&#160;";
-                            tpl_pagelink(tpl_getConf("prsnl10_copyright_location"), hsc($lang["prsnl10_fillplaceholder"]." (".tpl_getConf("prsnl10_copyright_location").")"));
-                            echo "&#160;]<br />";
-                        }else{
-                            //show the rendered page content
-                            echo $interim;
-                        }
-                    }
+                    $includePage(cleanID(tpl_getConf('prsnl10_copyright_location')));
                 }
                 echo "\n            </div>";
             }
