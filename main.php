@@ -182,7 +182,7 @@ if (tpl_getConf("prsnl10_loaduserjs") && file_exists(tpl_incdir()."user/user.js"
 
 
     <!-- start main content area -->
-    <div class="dokuwiki">
+    <div class="<?php echo hsc(tpl_classes()); ?>">
         <?php html_msgarea(); ?>
 
         <!--[if lt IE 7]>
@@ -193,6 +193,7 @@ if (tpl_getConf("prsnl10_loaduserjs") && file_exists(tpl_incdir()."user/user.js"
 
         <!-- start main content -->
         <div id="content"<?php echo (($ACT === "media") ? " class=\"mediamanagerfix\"" : ""); ?>>
+            <main id="dokuwiki__content">
             <div class="page">
             <?php
             $toc = tpl_toc(true);
@@ -212,6 +213,7 @@ tpl_content(false);
 
 
             </div>
+            </main>
         </div>
         <!-- end main content -->
         <div class="clearer"></div>
