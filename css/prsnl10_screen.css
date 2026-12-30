@@ -186,7 +186,7 @@ a:link:active,
 a:visited,
 a:visited:active {
     text-decoration: none;
-    color: __existing__;
+    color: __link__;
 }
 a:link:hover,
 a:link:focus,
@@ -930,6 +930,24 @@ div.insitu-footnote {
 .dokuwiki fieldset {
     margin: auto;
 }
+/* The file picker wraps an invisible file input. Show focus on the wrapper. */
+.qq-uploader .qq-upload-button {
+    padding: .25em .6em;
+    border: 1px solid __link__;
+    background-color: __background_alt__;
+    color: __text__;
+}
+.qq-uploader .qq-upload-button-focus,
+.qq-uploader .qq-upload-button:focus-within {
+    outline: 2px solid __link__;
+    outline-offset: 2px;
+}
+
+/* A transparent page background would let results show through the filter menu. */
+.dokuwiki .search-results-form fieldset.search-form .advancedOptions div.toggle ul {
+    background-color: __background_alt__;
+}
+
 /* normal buttons */
 .dokuwiki input.button,
 .dokuwiki button.button {
@@ -1185,5 +1203,3 @@ html.popup #media__opts br {
 .dokuwiki .gallery td {
     border: 0 none;
 }
-
-
