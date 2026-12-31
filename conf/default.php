@@ -10,10 +10,8 @@
  * - To change/translate the descriptions showed in the admin/configuration
  *   menu of DokuWiki, have a look at the file
  *   /lib/tpl/prsnl10/lang/<your lang>/settings.php. If it does not exists,
- *   copy and translate the English one. Don't forget to mail your translation
- *   to
- *     ARSAVA <dokuwiki@dev.arsava.com>
- *   Thanks :-D.
+ *   copy and translate the English one. Submit translations on GitHub
+ *   or email office@foundata.com.
  *
  *
  * LICENSE: This file is open source software (OSS) and may be copied under
@@ -21,7 +19,7 @@
  *          the author(s) of this file in doubt.
  *
  * @license GPLv2 (http://www.gnu.org/licenses/gpl2.html)
- * @author ARSAVA <dokuwiki@dev.arsava.com>
+ * @author foundata <office@foundata.com>
  * @link https://www.dokuwiki.org/template:prsnl10
  * @link https://www.dokuwiki.org/devel:configuration
  */

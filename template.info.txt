@@ -1,6 +1,6 @@
 base     prsnl10
-author   ARSAVA
-email    dokuwiki@dev.arsava.com
+author   foundata
+email    office@foundata.com
 date     2026-11-22
 name     prsnl10 template
 desc     Clean and minimalist template for personal and/or portfolio websites.
