@@ -39,3 +39,10 @@ $lang["prsnl10_fillplaceholder"] = "이 자리를 채우거나 비활성화하�
 $lang["prsnl10_donate"] = "기부";
 $lang["prsnl10_templatefordw"] = "도쿠위키를 위한 prsnl10 템플릿";
 $lang["prsnl10_recentchanges"] = "최근 바뀜";
+
+// Template styling
+$lang["__pagewrap_width__"] = "안쪽 여백을 제외한 페이지 너비";
+$lang["__content_min_height__"] = "본문 최소 높이";
+$lang["__header_left_width__"] = "제목 열 너비";
+$lang["__header_right_width__"] = "탐색 열 너비";
+$lang["__header_font_size__"] = "사이트 제목 글꼴 크기";

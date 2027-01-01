@@ -39,3 +39,10 @@ $lang["prsnl10_fillplaceholder"] = "Diesen Platzhalter bitte füllen oder deakti
 $lang["prsnl10_donate"] = "Spenden";
 $lang["prsnl10_templatefordw"] = "prsnl10-Template für DokuWiki";
 $lang["prsnl10_recentchanges"] = "Neuste Änderungen";
+
+// Template styling
+$lang["__pagewrap_width__"] = "Seitenbreite ohne Innenabstand";
+$lang["__content_min_height__"] = "Mindesthöhe des Inhalts";
+$lang["__header_left_width__"] = "Breite der Titelspalte";
+$lang["__header_right_width__"] = "Breite der Navigationsspalte";
+$lang["__header_font_size__"] = "Schriftgröße des Seitentitels";

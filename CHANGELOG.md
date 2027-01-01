@@ -13,6 +13,13 @@ Releases use the DokuWiki date format (`YYYY-MM-DD`).
 
 ## [Unreleased]
 
+### Added
+
+- Optional header search and settings for page width, minimum content
+  height, header columns and title size. Thanks to
+  [brenard](https://github.com/foundata/dokuwiki-template-prsnl10/pull/3)
+  for the proposal.
+
 ### Changed
 
 - Header navigation uses the nearest readable page, searching from the current

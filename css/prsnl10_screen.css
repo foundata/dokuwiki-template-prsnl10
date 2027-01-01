@@ -489,13 +489,13 @@ div#pagewrap {
     margin: 15px auto;
     background-color: transparent;
     padding: 0 30px;
-    width: 890px; /* =width of 950px cause of 2*30px padding */
+    width: __pagewrap_width__;
 }
 
 #tmpl_header {
     /* A wrapped site title or navigation list needs room above the rule. */
     display: grid;
-    grid-template-columns: 60% 39%;
+    grid-template-columns: __header_left_width__ __header_right_width__;
     justify-content: space-between;
     align-items: end;
     overflow-wrap: anywhere;
@@ -522,7 +522,7 @@ div#pagewrap {
 
 .dokuwiki div#content {
     width: 100%;
-    min-height: 870px;
+    min-height: __content_min_height__;
     padding: 0;
 }
 .dokuwiki .page {
@@ -536,8 +536,8 @@ div#pagewrap {
 #tmpl_header #tmpl_header_logo a.tmpl_header_logo_txt:hover,
 #tmpl_header #tmpl_header_logo a.tmpl_header_logo_txt:active {
     font-family: 'Droid Sans','Liberation Sans',Arial,Helvetica,sans-serif;
-    font-size: 48px;   /* px instead of em to get a cross-browser reliable... */
-    line-height: 59px; /* ...baseline with the header nav within tmpl_header_right */
+    font-size: __header_font_size__;
+    line-height: 1.229167; /* Preserve the original 59px line at 48px. */
     vertical-align: top;
     font-weight: bold;
     text-decoration: none;

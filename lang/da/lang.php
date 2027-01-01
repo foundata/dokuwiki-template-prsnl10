@@ -39,3 +39,10 @@ $lang["prsnl10_fillplaceholder"] = "Udfyld venligst (eller deaktiver) denne plad
 $lang["prsnl10_donate"] = "Doner";
 $lang["prsnl10_templatefordw"] = "prsnl10 template til DokuWiki";
 $lang["prsnl10_recentchanges"] = "Nylige ændringer";
+
+// Template styling
+$lang["__pagewrap_width__"] = "Sidebredde uden indvendig margen";
+$lang["__content_min_height__"] = "Mindste højde på indholdet";
+$lang["__header_left_width__"] = "Titelkolonnens bredde";
+$lang["__header_right_width__"] = "Navigationskolonnens bredde";
+$lang["__header_font_size__"] = "Skriftstørrelse på sidetitlen";

@@ -90,6 +90,16 @@
       "conf/tpl/prsnl10/style.ini". Use __link__ for ordinary links,
       __existing__ for wiki pages and __missing__ for missing pages.
 
+      Use Template Styling or the same [replacements] section for layout.
+      The page width excludes 30px of padding on each side. Keep the two
+      header column widths at or below 100% in total.
+
+      __pagewrap_width__ = "890px"
+      __content_min_height__ = "870px"
+      __header_left_width__ = "60%"
+      __header_right_width__ = "39%"
+      __header_font_size__ = "48px"
+
     - Own translations
       Put local labels in "conf/template_lang/prsnl10/<language>/lang.php".
       Use the same $lang keys as in the template's lang/en/lang.php file.
