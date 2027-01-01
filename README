@@ -21,9 +21,11 @@
     authorization directives. Keep your site-specific files in user/
     when upgrading.
 
-    The installation works as described [1] on DokuWiki.org. Extract the
-    downloaded archive into your DokuWiki's "lib/tpl/" folder. Then select the
-    template in the Config Manager by adjusting the template option.
+    Install prsnl10 with DokuWiki's Extension Manager [1]. For a manual
+    installation, download the dated ZIP from
+    <https://github.com/foundata/dokuwiki-template-prsnl10/releases>.
+    Choose "dokuwiki-template-prsnl10-YYYY-MM-DD.zip" under Assets. Extract
+    it into "lib/tpl/" and select "prsnl10" in Configuration Manager.
 
     See the prsnl10 template website for update instructions [2].
 
@@ -34,17 +36,11 @@
 
   III. Customizing the template
 
-    In order to make updates of your installed "prsnl10" template easy, follow
-    these hints for customizing the template:
-
-    - Place your files in "prsnl10/user"
-      The place to store *all* user-defined, custom stuff is the "prsnl10/user"
-      directory because your files will not be touched or overwritten on
-      template updates! So you normally can copy all new files into "prsnl10/"
-      to update the template without loosing your changes.
-      Note: There are example files helping you modifying the template.
-            The are delivered with the ".dist" extensions. Just remove the
-            ".dist" extension to use them.
+    Keep site files in "lib/tpl/prsnl10/user/". To start from an example,
+    copy it without the ".dist" suffix. For example, copy "screen.css.dist"
+    to "screen.css". If you already have a custom file, merge any changes
+    you need from the example. Back up "user/" and your DokuWiki configuration
+    before each upgrade.
 
     - Header navigation
       DokuWiki looks for the configured page in the current namespace and
@@ -108,7 +104,7 @@
 
     - Own JavaScript
       To load additional JavaScript, create a "prsnl10/user/user.js" file. You
-      can rename the "user.js.dist" to "user.js" as starting point (it contains
+      can copy "user.js.dist" to "user.js" as a starting point (it contains
       some examples and useful comments how to define your own JavaScript).
       ATTENTION: You have to activate the template option "prsnl10_loaduserjs"
                  (->"Load 'prsnl10/user/user.js'?") in the DokuWiki Config
