@@ -30,13 +30,10 @@ if (!defined("DOKU_INC")){
 }
 
 //links
-$lang["prsnl10_lnk_print"] = "Udskriftsvenlig udgave";
 $lang["prsnl10_lnk_permrev"] = "Permanent link";
 $lang["prsnl10_lnk_whatlinkshere"] = "Hvad linker hertil";
-$lang["prsnl10_lnk_siteindex"] = "Indeks";
 
 //other
-$lang["prsnl10_search"] = "Søg";
 $lang["prsnl10_accessdenied"] = "Adgang nægtet";
 $lang["prsnl10_fillplaceholder"] = "Udfyld venligst (eller deaktiver) denne pladsholder";
 $lang["prsnl10_donate"] = "Doner";

@@ -30,13 +30,10 @@ if (!defined("DOKU_INC")){
 }
 
 //links
-$lang["prsnl10_lnk_print"] = "Printable version";
 $lang["prsnl10_lnk_permrev"] = "Permanent link";
 $lang["prsnl10_lnk_whatlinkshere"] = "What links here";
-$lang["prsnl10_lnk_siteindex"] = "Site index";
 
 //other
-$lang["prsnl10_search"] = "Search";
 $lang["prsnl10_accessdenied"] = "Access denied";
 $lang["prsnl10_fillplaceholder"] = "Please fill or disable this placeholder";
 $lang["prsnl10_donate"] = "Donate";
