@@ -176,6 +176,12 @@ if (tpl_getConf("prsnl10_loaduserjs") && file_exists(tpl_incdir()."user/user.js"
                 echo "\n            </div>\n";
             }
             ?>
+            <?php if (tpl_getConf('prsnl10_searchform') && actionOK('search')): ?>
+                <div id="tmpl_searchform">
+                    <label class="a11y" for="qsearch__in"><?php echo hsc($lang['btn_search']); ?></label>
+                    <?php tpl_searchform(); ?>
+                </div>
+            <?php endif; ?>
         </div>
     </div>
     <!-- end header -->

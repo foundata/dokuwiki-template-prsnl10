@@ -33,6 +33,8 @@ if (!defined("DOKU_INC")){
 $lang["prsnl10_headernav"]          = "머리글 둘러보기를 보여줄까요?";
 $lang["prsnl10_headernav_location"] = "만약 보여준다면 머리글 둘러보기로 다음 위키 문서 사용:";
 
+$lang["prsnl10_searchform"] = "머리글에 검색 양식을 표시할까요?";
+
 //custom copyright notice
 $lang["prsnl10_copyright"]          = "저작권 알림을 보여줄까요?";
 $lang["prsnl10_copyright_default"]  = "만약 보여준다면 기본 저작권 알림을 사용하겠습니까?";

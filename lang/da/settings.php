@@ -33,6 +33,8 @@ if (!defined("DOKU_INC")){
 $lang["prsnl10_headernav"]          = "Vis navigationlinks i toppen?";
 $lang["prsnl10_headernav_location"] = "Hvis ja, så brug følgende wikiside til navigationslinks:";
 
+$lang["prsnl10_searchform"] = "Vis søgefeltet i sidehovedet?";
+
 //custom copyright notice
 $lang["prsnl10_copyright"]          = "Vis copyright info?";
 $lang["prsnl10_copyright_default"]  = "Hvis ja, skal standard copyright beskeden benyttes?";

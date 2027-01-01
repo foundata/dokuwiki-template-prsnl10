@@ -558,6 +558,38 @@ div#pagewrap {
     margin: 0;
     padding: 0;
 }
+/* Keep search below the navigation, including when links wrap. */
+#tmpl_searchform {
+    margin-bottom: 8px;
+}
+#tmpl_searchform .no {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: .35em;
+}
+#tmpl_searchform #qsearch__in {
+    flex: 1 1 8em;
+    min-width: 0;
+}
+#tmpl_searchform #qsearch__out {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    padding: .5em;
+    background: __background_alt__;
+    border: 1px solid __border__;
+}
+#tmpl_searchform #qsearch__out ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
 /* header: optional navigation */
 #tmpl_header #tmpl_header_nav {
     font-family: 'Droid Sans','Liberation Sans',Arial,Helvetica,sans-serif;

@@ -53,6 +53,12 @@
       setting checks "demo:wiki:navigation_header" before
       "wiki:navigation_header".
 
+    - Header search
+      Enable "prsnl10_searchform" in Configuration Manager to show DokuWiki's
+      search form below the header navigation. Search is off in the template
+      by default. It also works without header navigation and respects
+      DokuWiki's disabled actions.
+
     - Own logo
       If you want to replace the default logo showed in the upper left, simply
       create a "logo.[png|gif|jpg]" in "prsnl10/user". The template recognizes

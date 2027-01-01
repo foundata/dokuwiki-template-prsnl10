@@ -34,6 +34,8 @@ if (!defined("DOKU_INC")){
 $conf["prsnl10_headernav"]          = 1; //1: use/show header navigation
 $conf["prsnl10_headernav_location"] = ":wiki:navigation_header"; //page/article used to store the header navigation
 
+$conf["prsnl10_searchform"] = 0;
+
 //custom copyright notice
 $conf["prsnl10_copyright"]          = 1; //1: use/show copyright notice
 $conf["prsnl10_copyright_default"]  = 1; //1: use default copyright notice (if copyright notice is enabled at all)

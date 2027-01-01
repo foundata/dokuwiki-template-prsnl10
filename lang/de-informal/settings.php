@@ -33,6 +33,8 @@ if (!defined("DOKU_INC")){
 $lang["prsnl10_headernav"]          = "Header-Navigation anzeigen?";
 $lang["prsnl10_headernav_location"] = "Falls ja, folgende wiki-Seite als Header-Navigation verwenden:";
 
+$lang["prsnl10_searchform"] = "Suchfeld in der Kopfzeile anzeigen?";
+
 //custom copyright notice
 $lang["prsnl10_copyright"]          = "Copyright-Hinweis einblenden?";
 $lang["prsnl10_copyright_default"]  = "Falls ja, Standard-Copyright-Hinweis nutzen?";
